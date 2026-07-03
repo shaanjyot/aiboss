@@ -1,0 +1,18 @@
+{
+  "name": "@aiboss/jobs",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@aiboss/shared": "workspace:*",
+    "bullmq": "^5.44.0",
+    "ioredis": "^5.6.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}

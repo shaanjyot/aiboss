@@ -1,0 +1,36 @@
+{
+  "name": "aiboss",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI BOSS — AI Business Operating System",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "dev:mobile": "pnpm --filter @aiboss/mobile dev",
+    "dev:web": "pnpm --filter @aiboss/web dev",
+    "mobile": "pnpm --filter @aiboss/mobile dev",
+    "mobile:clear": "pnpm --filter @aiboss/mobile start:clear",
+    "expo": "pnpm --filter @aiboss/mobile dev",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "format": "prettier --write \"**/*.{ts,tsx,md,json}\"",
+    "db:types": "supabase gen types typescript --local > packages/database/src/types.ts",
+    "db:seed": "node scripts/seed-dev-users.mjs",
+    "docker:up": "docker compose -f docker/docker-compose.yml up -d",
+    "docker:down": "docker compose -f docker/docker-compose.yml down",
+    "voice:up": "docker compose -f docker-compose.voice.yml up -d --build",
+    "voice:down": "docker compose -f docker-compose.voice.yml down",
+    "voice:dev": "cd services/pipekat-agent && python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt && uvicorn main:app --host 0.0.0.0 --port 9001 --reload"
+  },
+  "devDependencies": {
+    "prettier": "^3.5.3",
+    "turbo": "^2.5.4",
+    "typescript": "^5.8.3"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": "^20.19.4 || ^22.13.0 || ^24.3.0 || >=25.0.0",
+    "pnpm": ">=9"
+  }
+}
